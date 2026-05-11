@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
     <div class="login-quote">"Satu langkah kecil untuk<br>bumi yang lebih hijau."</div>
   </div>
-  
+
   <div class="login-right">
     <h1>Buat Akun</h1>
     <p>Daftar untuk mulai melaporkan masalah lingkungan.</p>

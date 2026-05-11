@@ -29,6 +29,7 @@ $userNama = $_SESSION['user_nama'] ?? null;
   <ul class="nav-links">
     <li><a href="index.php" class="active">Beranda</a></li>
     <li><a href="#cara-melapor">Alur Laporan</a></li>
+    <li><a href="#statistik">Statistik</a></li>
     <li><a href="#laporan-terkini">Laporan Terkini</a></li>
   </ul>
   <?php if ($userNama): ?>
@@ -59,6 +60,25 @@ $userNama = $_SESSION['user_nama'] ?? null;
   </div>
 </section>
 
+<div class="stats-bar" id="statistik">
+  <div class="stat-item">
+    <div class="stat-number" data-count="<?= $total ?>"><?= $total ?></div>
+    <div class="stat-label">Total Laporan</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number" data-count="<?= $stats['menunggu']??0 ?>"><?= $stats['menunggu']??0 ?></div>
+    <div class="stat-label">Menunggu</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number" data-count="<?= $stats['diproses']??0 ?>"><?= $stats['diproses']??0 ?></div>
+    <div class="stat-label">Diproses</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number" data-count="<?= $stats['selesai']??0 ?>"><?= $stats['selesai']??0 ?></div>
+    <div class="stat-label">Diselesaikan</div>
+  </div>
+</div>
+
 <section class="section section-white" id="cara-melapor">
   <div class="container" style="max-width:1100px;margin:0 auto;">
     <div class="section-header">
@@ -67,33 +87,17 @@ $userNama = $_SESSION['user_nama'] ?? null;
     </div>
     <div class="steps-grid">
       <div class="step-card">
-        <svg class="step-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="8" y="4" width="32" height="40" rx="4" fill="currentColor" opacity=".15"/>
-          <rect x="14" y="14" width="20" height="3" rx="1.5" fill="currentColor"/>
-          <rect x="14" y="21" width="16" height="3" rx="1.5" fill="currentColor"/>
-          <rect x="14" y="28" width="18" height="3" rx="1.5" fill="currentColor"/>
-          <rect x="8" y="4" width="32" height="8" rx="4" fill="currentColor" opacity=".3"/>
-        </svg>
+        <img src="assets/img/mdi_form.svg" class="step-icon" alt="Proses Tindak Lanjut">
         <h3>1. Tulis Laporan</h3>
         <p>Jelaskan masalah lingkungan yang kamu temui dengan detail beserta foto bukti lokasi.</p>
       </div>
       <div class="step-card">
-        <svg class="step-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="24" cy="24" r="18" fill="currentColor" opacity=".15"/>
-          <path d="M24 14 L24 24 L32 28" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="24" cy="24" r="3" fill="currentColor"/>
-          <path d="M18 10 Q24 6 30 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-          <path d="M36 30 Q38 36 34 40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-          <path d="M12 30 Q10 36 14 40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-        </svg>
+        <img src="assets/img/mdi_gear.svg" class="step-icon" alt="Proses Tindak Lanjut">
         <h3>2. Proses Tindak Lanjut</h3>
         <p>Laporanmu akan diverifikasi dan langsung diteruskan ke instansi terkait untuk segera ditangani.</p>
       </div>
       <div class="step-card">
-        <svg class="step-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="24" cy="24" r="18" fill="currentColor" opacity=".15"/>
-          <path d="M14 24 L21 31 L34 18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <img src="assets/img/material-symbols_check.svg" class="step-icon" alt="Proses Tindak Lanjut">
         <h3>3. Masalah Selesai</h3>
         <p>Dapatkan notifikasi real-time saat masalah di lingkunganmu sudah berhasil diselesaikan.</p>
       </div>
@@ -140,42 +144,6 @@ $userNama = $_SESSION['user_nama'] ?? null;
   </div>
 </section>
 
-<section id="about-me" class="about-me-section">
-  <div class="container">
-    <div class="about-me-grid">
-      
-      <div class="profile-image-wrapper">
-        <div class="image-frame">
-          <img src="assets/img/profile.jpeg" alt="Foto Profil Saya" class="profile-img">
-        </div>
-        <div class="experience-badge">
-          <span class="badge-number">#</span>
-          <span class="badge-text">Web<br>Developer</span>
-        </div>
-      </div>
-
-      <div class="profile-content">
-        <span class="greeting">Halo, perkenalkan!</span>
-        <h2 class="profile-name">Saya <span>Kaka Nadhif Ahnaf Zano</span></h2>
-        <h3 class="profile-role">Siswa SMK Telkom Sidoarjo</h3>
-        
-        <p class="profile-desc">
-          Saya adalah orang di balik pembuatan website <strong>EcoCare</strong> ini. Sebagai siswa yang sedang menjalankan Uji Kenaikan Level, saya memiliki minat yang besar dalam merancang antarmuka (UI/UX) dan membangun sistem berbasis web yang fungsional serta bermanfaat bagi masyarakat.
-        </p>
-
-        <div class="skills-wrapper">
-          <h4 class="skills-title">Keahlian & Teknologi:</h4>
-          <div class="skills-tags">
-            <span class="tag">Figma (UI/UX)</span>
-            <span class="tag">HTML & CSS</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="footer-grid">
     <div>
@@ -196,12 +164,11 @@ $userNama = $_SESSION['user_nama'] ?? null;
       <ul>
         <li><a href="public/login.php">Login</a></li>
         <li><a href="public/register.php">Daftar Akun</a></li>
-        <li><a href="admin/login.php">Admin Panel</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© <?= date('Y') ?> EcoCare – Sistem Pengaduan Lingkungan. Dibuat untuk lingkungan yang lebih baik. 🌿</p>
+    <p>© <?= date('Y') ?> EcoCare – Sistem Pengaduan Lingkungan.</p>
   </div>
 </footer>
 

@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <div class="login-page">
   <div class="login-left">
-    <a href="../index.php" class="navbar-brand">Eco<span>Care</span></a>
+    <div class="login-left-logo">Eco<span>Care</span></div>
 
     <div class="login-illustration">
       <img src="../assets/img/bro.svg" alt="Ilustrasi EcoCare" style="width:100%;max-width:400px;height:auto;display:block;">
@@ -78,6 +78,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <input type="password" name="password" class="form-control" placeholder="Masukkan Password" required id="pwInput" style="padding-right:44px;">
           <button type="button" onclick="togglePw('pwInput')" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);border:none;background:none;cursor:pointer;color:var(--text-muted);font-size:1rem;">👁</button>
         </div>
+      </div>
+      <div style="text-align:right;margin-bottom:24px;">
+        <a href="#" style="color:var(--primary);font-size:0.85rem;font-weight:500;text-decoration:none;">Lupa Password?</a>
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;height:48px;font-size:0.95rem;">Masuk</button>
     </form>

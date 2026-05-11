@@ -1,0 +1,6 @@
+Options -Indexes
+
+<FilesMatch "^(database\.php|setup\.sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

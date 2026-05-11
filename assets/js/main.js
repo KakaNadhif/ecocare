@@ -89,3 +89,8 @@ function validateForm(formId) {
   
   return valid;
 }
+function confirmDelete(kode, id) {
+  document.getElementById('delete-kode').textContent = kode;
+  document.getElementById('delete-form-id').value = id;
+  openModal('modal-delete');
+}
