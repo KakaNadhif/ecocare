@@ -37,10 +37,11 @@ $conn->close();
   <aside class="sidebar">
     <div style="padding:16px 20px 12px;"><div style="font-size:1rem;font-weight:700;color:white;">Dashboard Admin</div></div>
     <div class="sidebar-label">Menu</div>
-    <a href="dashboard.php">Dashboard</a>
-    <a href="pengaduan.php">Kelola Pengaduan</a>
-    <a href="users.php" class="active">Data Pengguna</a>
-    <a href="kategori.php">Kelola Kategori</a>
+    <a href="dashboard.php"><img src="../assets/img/home.svg">Dashboard</a>
+    <a href="pengaduan.php"><img src="../assets/img/report.svg">Kelola Pengaduan</a>
+    <a href="users.php" class="active"><img src="../assets/img/person.svg" width="23px">Data Pengguna</a>
+    <a href="kategori.php"><img src="../assets/img/category.svg">Kelola Kategori</a>
+    <a href="event.php"><img src="../assets/img/notif.svg">Event & Notifikasi</a>
     <div class="sidebar-label" style="margin-top:8px;">Akun</div>
     <a href="profil.php">Profil</a>
     <a href="logout.php" style="color:rgba(252,165,165,.8)">Logout</a>

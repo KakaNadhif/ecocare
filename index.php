@@ -36,7 +36,6 @@ $userNama = $_SESSION['user_nama'] ?? null;
   <div style="display:flex;align-items:center;gap:12px;">
     <a href="public/dashboard.php" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);font-weight:600;font-size:0.9rem;">
       <div class="profile-avatar"><?= strtoupper(substr($userNama,0,1)) ?></div>
-      <?= sanitize($userNama) ?>
     </a>
     <a href="public/logout.php" class="btn btn-sm btn-secondary">Keluar</a>
   </div>
@@ -50,7 +49,7 @@ $userNama = $_SESSION['user_nama'] ?? null;
     <h1>Laporkan Masalah Lingkunganmu, Mari Pulihkan Bersama</h1>
     <p>Sampaikan keluhan terkait lingkungan di sekitarmu secara langsung kepada pihak berwenang. Pantau status laporanmu hingga tuntas.</p>
     <div class="hero-actions">
-      <a href="public/buat-laporan.php" class="btn btn-primary btn-lg">Buat Laporan</a>
+      <a href="public/login.php" class="btn btn-primary btn-lg">Buat Laporan</a>
       <a href="public/cek-status.php" class="btn btn-outline-primary btn-lg">Cek Status Laporan</a>
     </div>
   </div>
@@ -154,7 +153,7 @@ $userNama = $_SESSION['user_nama'] ?? null;
       <h4>Navigasi</h4>
       <ul>
         <li><a href="index.php">Beranda</a></li>
-        <li><a href="public/buat-laporan.php">Buat Laporan</a></li>
+        <li><a href="public/login.php">Buat Laporan</a></li>
         <li><a href="public/daftar-laporan.php">Daftar Laporan</a></li>
         <li><a href="public/cek-status.php">Cek Status</a></li>
       </ul>

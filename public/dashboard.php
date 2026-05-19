@@ -47,6 +47,9 @@ $stmt->close();
 $stats = ['menunggu'=>0,'diproses'=>0,'selesai'=>0,'ditolak'=>0];
 foreach ($myLaporan as $l) $stats[$l['status']]++;
 
+$resNotif = $conn->query("SELECT COUNT(*) as c FROM notifikasi_user WHERE user_id=$userId AND is_read=0");
+$unreadNotif = $resNotif ? intval($resNotif->fetch_assoc()['c']) : 0;
+
 $conn->close();
 ?>
 <!DOCTYPE html>
@@ -64,10 +67,17 @@ $conn->close();
     <li><a href="dashboard.php" class="active">Dashboard</a></li>
     <li><a href="buat-laporan.php">Buat Laporan</a></li>
     <li><a href="cek-status.php">Cek Status</a></li>
+    <li>
+      <a href="notifikasi.php" style="position:relative;">
+        Notifikasi
+        <?php if($unreadNotif > 0): ?>
+        <span style="position:absolute;top:-4px;right:-4px;background:#dc2626;color:white;border-radius:50%;width:18px;height:18px;font-size:.65rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid white;line-height:1;"><?=$unreadNotif?></span>
+        <?php endif; ?>
+      </a>
+    </li>
   </ul>
   <div style="display:flex;align-items:center;gap:12px;">
     <div class="profile-avatar"><?=strtoupper(substr($_SESSION['user_nama'],0,1))?></div>
-    <span style="font-weight:600;font-size:.9rem;"><?=sanitize($_SESSION['user_nama'])?></span>
     <a href="logout.php" class="btn btn-sm btn-secondary">Keluar</a>
   </div>
 </nav>
@@ -99,7 +109,7 @@ $conn->close();
     <div>
       <h2 style="font-size:1.2rem;font-weight:700;">Laporan Saya</h2>
       <p style="font-size:.82rem;color:var(--text-muted);margin-top:3px;">
-        Laporan berstatus <span class="badge badge-warning" style="font-size:.72rem;">Menunggu</span> dapat diedit &amp; dihapus.
+        Laporan berstatus <span class="badge badge-warning" style="font-size:.72rem;">⏳ Menunggu</span> dapat diedit &amp; dihapus.
       </p>
     </div>
     <a href="buat-laporan.php" class="btn btn-primary btn-sm">+ Buat Laporan Baru</a>
@@ -138,13 +148,13 @@ $conn->close();
           <td><span class="badge <?=$b['class']?>"><?=$b['icon']?> <?=$b['label']?></span></td>
           <td>
             <div style="display:flex;gap:8px;align-items:center;">
-              <a href="cek-status.php?kode=<?=$l['kode_laporan']?>" class="btn btn-primary btn-sm">Detail</a>
+              <a href="cek-status.php?kode=<?=$l['kode_laporan']?>" class="btn btn-primary btn-sm">👁 Detail</a>
 
               <?php if ($l['status'] === 'menunggu'): ?>
               <a href="edit-laporan.php?id=<?=$l['id']?>" class="btn btn-sm"
                 style="background:#d97706;color:white;"
                 title="Edit laporan ini">
-                Edit
+                ✏️ Edit
               </a>
               <?php else: ?>
               <button class="btn btn-sm" disabled
@@ -159,7 +169,7 @@ $conn->close();
                 class="btn btn-danger btn-sm"
                 onclick="confirmDelete('<?=sanitize($l['kode_laporan'])?>',<?=$l['id']?>)"
                 title="Hapus laporan ini">
-                Hapus
+                🗑 Hapus
               </button>
               <?php else: ?>
               <button class="btn btn-sm" disabled
@@ -181,7 +191,6 @@ $conn->close();
     Setelah laporan berstatus <strong>Diproses</strong>, <strong>Selesai</strong>, atau <strong>Ditolak</strong>, laporan tidak dapat diubah maupun dihapus.
   </div>
 </div>
-
 <div class="modal-overlay" id="modal-delete" style="display:none;">
   <div class="modal" style="max-width:440px;">
     <div class="modal-header">
@@ -198,7 +207,7 @@ $conn->close();
         <code id="delete-kode" style="font-size:1rem;font-weight:700;">-</code>
       </div>
       <p style="color:#dc2626;font-size:.83rem;font-weight:600;margin-bottom:24px;">
-        ⚠️ Tindakan ini tidak dapat dibatalkan!
+        Tindakan ini tidak dapat dibatalkan!
       </p>
       <form method="POST" action="dashboard.php" id="delete-form">
         <input type="hidden" name="action" value="delete">

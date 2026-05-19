@@ -89,11 +89,13 @@ $conn->close();
     <?php if(isUserLoggedIn()): ?>
     <li><a href="dashboard.php">Dashboard</a></li>
     <?php endif; ?>
-    <li><a href="daftar-laporan.php">Laporan</a></li>
+    <li><a href="buat-laporan.php" class="active">Buat Laporan</a></li>
     <li><a href="cek-status.php">Cek Status</a></li>
+    <li><a href="notifikasi.php">Notifikasi</a></li>
   </ul>
   <?php if(isUserLoggedIn()): ?>
   <div style="display:flex;align-items:center;gap:10px;">
+    <a href="dashboard.php" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);font-weight:600;font-size:0.9rem;">
     <div class="profile-avatar"><?=strtoupper(substr($_SESSION['user_nama'],0,1))?></div>
     <a href="logout.php" class="btn btn-sm btn-secondary">Keluar</a>
   </div>

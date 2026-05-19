@@ -20,6 +20,7 @@ if ($kodeInput) {
         $tanggapanList = $conn->query("SELECT t.*, a.nama as admin_nama FROM tanggapan t JOIN admin a ON t.admin_id=a.id WHERE t.pengaduan_id={$pengaduan['id']} ORDER BY t.created_at ASC")->fetch_all(MYSQLI_ASSOC);
     }
 }
+
 $conn->close();
 
 function getStep($s) { return ['menunggu'=>1,'diproses'=>2,'selesai'=>3,'ditolak'=>3][$s]??1; }
@@ -37,11 +38,17 @@ function getStep($s) { return ['menunggu'=>1,'diproses'=>2,'selesai'=>3,'ditolak
   <ul class="nav-links">
     <li><a href="../index.php">Beranda</a></li>
     <?php if (isUserLoggedIn()): ?><li><a href="dashboard.php">Dashboard</a></li><?php endif; ?>
-    <li><a href="daftar-laporan.php">Laporan</a></li>
+    <li><a href="buat-laporan.php">Buat Laporan</a></li>
     <li><a href="cek-status.php" class="active">Cek Status</a></li>
+    <li>
+      <a href="notifikasi.php" style="position:relative;">
+        Notifikasi
+      </a>
+    </li>
   </ul>
   <?php if (isUserLoggedIn()): ?>
   <div style="display:flex;align-items:center;gap:10px;">
+    <a href="dashboard.php" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);font-weight:600;font-size:0.9rem;">
     <div class="profile-avatar"><?= strtoupper(substr($_SESSION['user_nama'],0,1)) ?></div>
     <a href="logout.php" class="btn btn-sm btn-secondary">Keluar</a>
   </div>
@@ -80,7 +87,7 @@ function getStep($s) { return ['menunggu'=>1,'diproses'=>2,'selesai'=>3,'ditolak
   ?>
   <div class="card" style="border-top:4px solid var(--primary);margin-bottom:20px;">
     <div class="card-header">
-      <div><div class="card-title">📋 Detail Laporan</div><code style="font-size:0.78rem;"><?= $pengaduan['kode_laporan'] ?></code></div>
+      <div><div class="card-title">Detail Laporan</div><code style="font-size:0.78rem;"><?= $pengaduan['kode_laporan'] ?></code></div>
       <span class="badge <?= $badge['class'] ?>" style="font-size:0.88rem;padding:7px 14px;"><?= $badge['icon'] ?> <?= $badge['label'] ?></span>
     </div>
     <div class="card-body">

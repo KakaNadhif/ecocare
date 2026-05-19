@@ -131,17 +131,17 @@ $googleMapsUrl = $hasMap
   <aside class="sidebar">
     <div style="padding:16px 20px 12px;"><div style="font-size:1rem;font-weight:700;color:white;">Dashboard Admin</div></div>
     <div class="sidebar-label">Menu</div>
-    <a href="dashboard.php">Dashboard</a>
-    <a href="pengaduan.php" class="active">Kelola Pengaduan</a>
-    <a href="users.php">Data Pengguna</a>
-    <a href="kategori.php">Kelola Kategori</a>
+    <a href="dashboard.php"><img src="../assets/img/home.svg">Dashboard</a>
+    <a href="pengaduan.php"><img src="../assets/img/report.svg">Kelola Pengaduan</a>
+    <a href="users.php"><img src="../assets/img/person.svg" width="23px">Data Pengguna</a>
+    <a href="kategori.php"><img src="../assets/img/category.svg">Kelola Kategori</a>
+    <a href="event.php"><img src="../assets/img/notif.svg">Event & Notifikasi</a>
     <div class="sidebar-label" style="margin-top:8px;">Akun</div>
     <a href="profil.php">Profil</a>
     <a href="logout.php" style="color:rgba(252,165,165,.8)">Logout</a>
   </aside>
 
   <main class="admin-content">
-
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
       <a href="pengaduan.php" class="btn btn-secondary btn-sm">← Kembali</a>
       <div>
@@ -159,7 +159,7 @@ $googleMapsUrl = $hasMap
     <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start;">
       <div>
         <div class="card" style="margin-bottom:18px;">
-          <div class="card-header"><div class="card-title">📋 Isi Laporan</div></div>
+          <div class="card-header"><div class="card-title">Isi Laporan</div></div>
           <div class="card-body">
             <h2 style="font-size:1.05rem;font-weight:700;margin-bottom:14px;line-height:1.4;">
               <?=sanitize($p['judul'])?>
@@ -222,7 +222,7 @@ $googleMapsUrl = $hasMap
 
             <?php else: ?>
               <div style="text-align:center;padding:32px;color:var(--text-muted);">
-                <div style="font-size:2.5rem;margin-bottom:12px;opacity:.3;"></div>
+                <div style="font-size:2.5rem;margin-bottom:12px;opacity:.3;">🗺️</div>
                 <p style="font-size:.88rem;">Pelapor tidak menyertakan pin lokasi pada laporan ini.</p>
                 <?php if($p['lokasi']): ?>
                 <a href="https://www.google.com/maps/search/<?=urlencode($p['lokasi'])?>"
@@ -246,7 +246,7 @@ $googleMapsUrl = $hasMap
               </tr>
               <tr style="border-bottom:1px solid var(--border-light);">
                 <td style="padding:12px 20px;color:var(--text-muted);font-weight:600;">Email</td>
-                <td style="padding:12px 20px;"><a href="mailto:<?=$p['email_pelapor']?>" style="color:var(--primary);"><?=sanitize($p['email_pelapor'])?></a></td>
+                <td style="padding:12px 20px;"><?=sanitize($p['email_pelapor'])?></td>
               </tr>
               <tr>
                 <td style="padding:12px 20px;color:var(--text-muted);font-weight:600;">No. HP</td>
@@ -265,7 +265,7 @@ $googleMapsUrl = $hasMap
           <?php else: foreach($tanggapanList as $t): ?>
           <div style="padding:14px 20px;border-bottom:1px solid var(--border-light);">
             <div style="display:flex;justify-content:space-between;margin-bottom:7px;">
-              <span style="font-weight:700;font-size:.85rem;color:var(--primary);">🛡️ <?=sanitize($t['admin_nama'])?></span>
+              <span style="font-weight:700;font-size:.85rem;color:var(--primary);"><?=sanitize($t['admin_nama'])?></span>
               <span style="font-size:.76rem;color:var(--text-muted);"><?=date('d M Y H:i',strtotime($t['created_at']))?></span>
             </div>
             <p style="font-size:.88rem;line-height:1.65;"><?=nl2br(sanitize($t['isi_tanggapan']))?></p>
@@ -305,7 +305,7 @@ $googleMapsUrl = $hasMap
 
         <div class="card" style="background:var(--bg);">
           <div class="card-body">
-            <h4 style="font-size:.84rem;font-weight:700;margin-bottom:12px;">📊 Info Laporan</h4>
+            <h4 style="font-size:.84rem;font-weight:700;margin-bottom:12px;">Info Laporan</h4>
             <div style="font-size:.82rem;display:flex;flex-direction:column;gap:9px;">
               <div style="display:flex;justify-content:space-between;">
                 <span style="color:var(--text-muted);">Kode</span>
@@ -339,7 +339,6 @@ $googleMapsUrl = $hasMap
           </div>
         </div>
       </div>
-
     </div>
   </main>
 </div>

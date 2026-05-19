@@ -34,10 +34,11 @@ function bQ2($e=[]){$p=array_merge($_GET,$e);unset($p['page']);return http_build
   <aside class="sidebar">
     <div style="padding:16px 20px 12px;"><div style="font-size:1rem;font-weight:700;color:white;">Dashboard Admin</div></div>
     <div class="sidebar-label">Menu</div>
-    <a href="dashboard.php">Dashboard</a>
-    <a href="pengaduan.php" class="active">Kelola Pengaduan</a>
-    <a href="users.php">Data Pengguna</a>
-    <a href="kategori.php">Kelola Kategori</a>
+    <a href="dashboard.php"><img src="../assets/img/home.svg">Dashboard</a>
+    <a href="pengaduan.php" class="active"><img src="../assets/img/report.svg">Kelola Pengaduan</a>
+    <a href="users.php"><img src="../assets/img/person.svg" width="23px">Data Pengguna</a>
+    <a href="kategori.php"><img src="../assets/img/category.svg">Kelola Kategori</a>
+    <a href="event.php"><img src="../assets/img/notif.svg">Event & Notifikasi</a>
     <div class="sidebar-label" style="margin-top:8px;">Filter</div>
     <a href="pengaduan.php?status=menunggu" <?=$_GET['status']??''==='menunggu'?'class="active"':''?>>Menunggu<span style="margin-left:auto;background:rgba(251,191,36,.3);color:#fbbf24;padding:1px 7px;border-radius:10px;font-size:.72rem;"><?=$stats['menunggu']??0?></span></a>
     <a href="pengaduan.php?status=diproses" <?=$_GET['status']??''==='diproses'?'class="active"':''?>>Diproses<span style="margin-left:auto;background:rgba(59,130,246,.3);color:#60a5fa;padding:1px 7px;border-radius:10px;font-size:.72rem;"><?= $stats['diproses']??0 ?></span></a>
